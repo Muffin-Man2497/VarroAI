@@ -136,12 +136,12 @@ bee = model(3)
 bee.to(device='cuda')
 loadBool = True if input("Load? (y/n) ") == 'y' else False
 if loadBool:
-  bee.load_state_dict(torch.load(input("Load File (example: /content/bee_weights.pt)"), weights_only=True, map_location=torch.device('mps')))
+  bee.load_state_dict(torch.load(input("Load File (example: /content/bee_weights.pt): "), weights_only=True, map_location=torch.device('mps')))
 optimizer = torch.optim.Adam(bee.parameters(), lr=1e-4, weight_decay=1e-3)
 scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='min', factor=0.5, patience=2)
 
 
-epochs = int(input("Epochs? "))
+epochs = int(input("Epochs? Input zero epochs if you'd like to just test the weights "))
 print("#----------============== * Initiating * ==============----------#\n")
 #loss_fn = nn.BCEWithLogitsLoss(pos_weight=torch.tensor(2.22, device='mps')) #2.4 defined in the cited dataset but count returned 2.22
 lowestLoss = 1
@@ -194,6 +194,8 @@ for epoch in range(epochs):
   print(f"\nTraining Loss: {loss.item()}")
   val()
   print(f"\n#----------============== * Epoch {str(epoch+1)} complete * ==============----------#\n")
+
+val() #Input zero epochs if you'd like to just test the weights
 
 save = input("Save Results? ")
 if save.lower() == "y":
